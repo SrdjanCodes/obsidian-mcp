@@ -24,7 +24,7 @@ mcp = FastMCP("obsidian-mcp")
 
 def _resolve(note_path: str) -> Path:
     full = (VAULT / note_path).resolve()
-    if not str(full).startswith(str(VAULT.resolve())):
+    if not full.is_relative_to(VAULT.resolve()):
         raise ValueError("Path traversal detected")
     return full
 
